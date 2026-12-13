@@ -39,11 +39,11 @@ export default function OpenGraphImage() {
             display: 'flex',
             fontSize: 96,
             fontWeight: 700,
-            letterSpacing: -3,
+            letterSpacing: -1,
             marginTop: 20,
           }}
         >
-          ottawa oasis
+          Ottawa Oasis
         </div>
         <div
           style={{
@@ -69,6 +69,7 @@ export default function OpenGraphImage() {
           height: 380,
           borderRadius: 190,
           background: '#e6ebdd',
+          border: `6px solid ${ink}`,
         }}
       >
         <svg width="300" height="203" viewBox="0 0 80 54" fill="none">

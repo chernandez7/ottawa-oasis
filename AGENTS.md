@@ -4,8 +4,9 @@
 
 This repository is the one-page website for Ottawa Oasis, a Grand Haven,
 Michigan pond of the Ancient and Honorable Order of Turtles. Every change must
-keep the site lighthearted, turtle-themed, accessible, fast, and honest about
-what the pond is and is not.
+keep the site centered on friendship and fellowship, with an adult, clean
+sense of humor, a steady lodge-like look in a soft pastel palette, and an
+honest account of what the pond is and is not.
 
 ## Instruction Precedence
 
@@ -23,16 +24,22 @@ they agree again.
 - **No contact details.** Do not publish phone numbers, email addresses, street
   addresses, meeting times, forms, or names of members. Link to the public
   Facebook page for updates instead. Keep `formatDetection` disabled.
-- **Keep Order secrets out.** Never publish riddle answers, the password, the
-  grip, initiation details, or anything that only members should know.
-- **Keep it clean.** Puns and turtle wordplay are welcome; innuendo is not.
-  The Order's riddles have innocent answers and the copy must reflect that.
+- **Keep Order secrets out.** Never publish riddle answers, the password (the
+  answer to "Are you a Turtle?"), the grip, initiation details, or anything
+  that only members should know.
+- **Grown-up and clean.** The Order is for adults and requires a clean mind.
+  Like the riddles, copy may sound a little cheeky but must mean something
+  clean. Casual drink references are fine; vulgarity and kid-cute whimsy are
+  not. The Order's riddles have innocent answers and the copy must
+  reflect that.
 - **Unofficial home base only.** The Grand Haven Masonic Center
   (`https://ghmasons.com/`) is described only as an unofficial home base. Do
   not imply sponsorship, affiliation, or endorsement by any Masonic body or by
   the Order's national organization.
-- **Keep the credit.** The footer reads "Site by Christopher Hernandez" and
-  links to `https://skate.dev/`, matching the Grand Haven Masons site.
+- **Keep the credit.** The footer reads "© [current year] Christopher
+  Hernandez from Grand Haven #139 · Facebook". The name links to
+  `https://skate.dev/`, the lodge to `https://ghmasons.com/`, and Facebook to
+  the lodge's page, matching the author's other sites.
 - **One page.** Do not add routes for content. The only additional routes are
   the generated metadata routes (`robots`, `sitemap`, `manifest`,
   `opengraph-image`, `apple-icon`, `icon.svg`).
@@ -74,15 +81,16 @@ they agree again.
 - Use CSS Modules and the tokens in `globals.css`. Do not add Tailwind,
   CSS-in-JS, or UI libraries.
 - Fonts are system stacks only: Georgia for display, Arial/Helvetica for text.
-- Artwork is original inline SVG. Do not copy logos, emblems, or artwork from
-  the Order, Facebook, or any other source.
+- Site illustrations are original inline SVG. Do not copy logos, emblems, or
+  artwork from the Order, Facebook, or any other source. Approved archival
+  photos and flyers are served locally.
 - Decorative SVGs use `aria-hidden="true"` and `focusable="false"`. Meaningful
   SVGs use `role="img"` and a concise `aria-label`.
 - Use the icons in `src/components/icons.tsx` for link affordances instead of
   Unicode arrows or emoji.
 - External URLs come from `links` in `src/lib/site.ts`; do not hard-code URLs
-  in components. External links open in the same tab, except the footer
-  credit, which uses `target="_blank"`, `rel="noopener noreferrer"`, and a
+  in components. External links open in the same tab, except the links in
+  the footer credit line, which use `target="_blank"`, `rel="noopener noreferrer"`, and a
   visually hidden "(opens in a new tab)" notice.
 - Respect `prefers-reduced-motion` for every animation and transition.
 - Avoid horizontal scrolling at 320px wide.

@@ -14,15 +14,15 @@ export const isIndexable = siteUrl !== placeholderSiteUrl;
 export const siteConfig = {
   name: 'Ottawa Oasis',
   title: 'Ottawa Oasis | Turtle Club Pond in Grand Haven, Michigan',
-  tagline: 'A little pond. A lot of personality.',
+  tagline: 'Good friends. Good fellowship.',
   description:
-    'Ottawa Oasis is a lighthearted Grand Haven, Michigan pond of the Ancient and Honorable Order of Turtles. Good company, clean minds, and a little shell-raising.',
+    'Ottawa Oasis is a Grand Haven, Michigan pond of the Ancient and Honorable Order of Turtles, built on friendship, fellowship, a raised glass, and a clean mind.',
   locale: 'en_US',
   language: 'en-US',
   locality: 'Grand Haven',
   region: 'MI',
   ogImageAlt:
-    'Ottawa Oasis: a cheerful line-art turtle beside the words "A little pond. A lot of personality."',
+    'Ottawa Oasis: a line-art turtle in a seal beside the words "Good friends. Good fellowship."',
   colors: {
     paper: '#faf7ee',
     ink: '#244b3b',
@@ -31,9 +31,14 @@ export const siteConfig = {
 
 export const links = {
   facebook: 'https://www.facebook.com/ottawa.oasis.pond/',
+  inauguralMeeting:
+    'https://www.facebook.com/ghmasons/posts/pfbid02cCNH8f2vdRAgGTU1YAtqmisAADhHWHduDuNMjGox9Z5HrZR8hu94Ls947RuoPPfUl',
+  wildlifeCenter: 'https://www.westmichiganwildlife.org/',
   order: 'https://turtleclub.us/',
   masonicCenter: 'https://ghmasons.com/',
   author: 'https://skate.dev/',
+  lodge: 'https://ghmasons.com/',
+  lodgeFacebook: 'https://www.facebook.com/ghmasons',
 } as const;
 
 export const authorName = 'Christopher Hernandez';

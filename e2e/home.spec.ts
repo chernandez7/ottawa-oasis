@@ -11,7 +11,7 @@ test('introduces the pond and links to public resources without listing contact 
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(
-    main.getByRole('img', { name: /cheerful turtle/ })
+    main.getByRole('img', { name: /gather around a wooden table/ })
   ).toBeVisible();
   await expect(main.getByText(/unofficial home base/)).toContainText(
     'Grand Haven Masonic Center'
@@ -20,19 +20,66 @@ test('introduces the pond and links to public resources without listing contact 
     main.getByRole('link', { name: 'Grand Haven Masonic Center' })
   ).toHaveAttribute('href', 'https://ghmasons.com/');
   await expect(
-    main.getByRole('link', { name: "What's a Turtle?" })
+    main.getByRole('link', { name: 'About the Order', exact: true })
   ).toHaveAttribute('href', 'https://turtleclub.us/');
   await expect(
-    main.getByRole('link', { name: 'Follow the ripples' })
+    main.getByRole('link', { name: 'Visit us on Facebook' })
   ).toHaveAttribute('href', 'https://www.facebook.com/ottawa.oasis.pond/');
   await expect(
     page.getByRole('contentinfo').getByRole('link', {
       name: /Christopher Hernandez/,
     })
   ).toHaveAttribute('href', 'https://skate.dev/');
+  await expect(page.getByRole('contentinfo')).toContainText(
+    `© ${new Date().getFullYear()} Christopher Hernandez`
+  );
+  await expect(
+    page
+      .getByRole('contentinfo')
+      .getByRole('link', { name: /^Grand Haven #139 \(/ })
+  ).toHaveAttribute('href', 'https://ghmasons.com/');
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', {
+      name: /Grand Haven #139 on Facebook/,
+    })
+  ).toHaveAttribute('href', 'https://www.facebook.com/ghmasons');
   await expect(
     page.locator('form, a[href^="mailto:"], a[href^="tel:"]')
   ).toHaveCount(0);
+});
+
+test('shows the local inaugural meeting images and fundraiser recap', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const hero = page.getByRole('region', { name: /Good friends/ });
+  const news = page.getByRole('region', { name: 'Keep up with the pond.' });
+  const photo = hero.getByRole('img', { name: /gather around a wooden table/ });
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toHaveAttribute('src', '/inaugural-meeting.jpg');
+  await expect(photo).toHaveJSProperty('naturalWidth', 1095);
+  await expect(photo).toHaveAttribute('loading', 'eager');
+  const photoBounds = await photo.boundingBox();
+  const heroBounds = await hero.boundingBox();
+  expect(photoBounds).not.toBeNull();
+  expect(heroBounds).not.toBeNull();
+  expect(photoBounds!.width).toBeGreaterThan(heroBounds!.width / 2);
+  const flyer = news.getByRole('img', { name: /thank-you flyer/i });
+  await flyer.scrollIntoViewIfNeeded();
+  await expect(flyer).toHaveAttribute('src', '/inaugural-meeting-flyer.jpg');
+  await expect(flyer).toHaveJSProperty('naturalWidth', 768);
+  await expect(news).toContainText(
+    'raised $150 for the West Michigan Wildlife Center'
+  );
+  await expect(
+    hero.getByRole('link', { name: 'Read the recap on Facebook' })
+  ).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/ghmasons/posts/pfbid02cCNH8f2vdRAgGTU1YAtqmisAADhHWHduDuNMjGox9Z5HrZR8hu94Ls947RuoPPfUl'
+  );
+  await expect(
+    news.getByRole('link', { name: 'West Michigan Wildlife Center' })
+  ).toHaveAttribute('href', 'https://www.westmichiganwildlife.org/');
 });
 
 test('lets keyboard users skip to the main content and navigate to the pond', async ({
@@ -49,12 +96,16 @@ test('lets keyboard users skip to the main content and navigate to the pond', as
 
   await page.keyboard.press('Tab');
   await expect(
-    page.getByRole('link', { name: 'Come out of your shell' })
+    page.getByRole('link', { name: 'Read the recap on Facebook' })
   ).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Meet the pond' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#the-pond$/);
   await expect(
-    page.getByRole('heading', { name: 'Fellowship with a playful streak.' })
+    page.getByRole('heading', {
+      name: 'Fellowship first. A round close behind.',
+    })
   ).toBeInViewport();
 });
 
@@ -69,6 +120,42 @@ test('fits the viewport without horizontal scrolling', async ({
   }));
   expect(scrollWidth).toBe(clientWidth);
   expect(clientWidth).toBeLessThanOrEqual(viewport?.width ?? 0);
+});
+
+test('gives the turtle logo a small nod on keyboard focus unless reduced motion is requested', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  const brand = page.getByRole('banner').getByRole('link', {
+    name: /Ottawa Oasis/,
+  });
+  const mark = brand.locator('svg');
+  await expect(brand).toBeFocused();
+  await expect(mark).not.toHaveCSS('transform', 'none');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(brand).toBeFocused();
+  await expect(mark).toHaveCSS('transform', 'none');
+});
+
+test('keeps decorative motion disabled when reduced motion is requested', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const photo = page.getByRole('img', {
+    name: /gather around a wooden table/,
+  });
+  await expect(photo).toHaveCSS('animation-name', 'none');
+  await expect(photo).toHaveCSS('transition-duration', '0s');
+  const button = page.getByRole('link', { name: 'Meet the pond' });
+  await button.hover();
+  await expect(button).toHaveCSS('transform', 'none');
+  await expect(button).toHaveCSS('transition-duration', '0s');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
 });
 
 test('passes automated accessibility checks', async ({ page }) => {

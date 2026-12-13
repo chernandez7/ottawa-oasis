@@ -15,7 +15,8 @@ applyTo: 'src/app/**/*.tsx,src/app/**/*.css,src/app/icon.svg,src/components/**/*
 
 ## Artwork and Icons
 
-- All artwork is original inline SVG in the existing rounded line style.
+- Site illustrations are original inline SVG in the existing rounded line
+  style. Archival photos and flyers are served locally.
 - Use `ExternalIcon` and `ChevronDownIcon` from `src/components/icons.tsx` for
   link affordances. Add new icons there in the same 16px stroked style.
 - Decorative SVGs: `aria-hidden="true"` and `focusable="false"`. Meaningful
