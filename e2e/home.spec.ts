@@ -1,6 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+const expectedOrigin = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://example.com'
+).origin;
+const expectIndexable = expectedOrigin !== 'https://example.com';
+
 test('introduces the pond and links to public resources without listing contact details', async ({
   page,
 }) => {
@@ -186,21 +191,24 @@ test('publishes complete SEO, Open Graph, and JSON-LD metadata', async ({
   );
   await expect(head.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    /^https?:\/\/[^/]+\/?$/
+    expectedOrigin
   );
   expect(await meta('meta[property="og:type"]')).toBe('website');
   expect(await meta('meta[property="og:site_name"]')).toBe('Ottawa Oasis');
-  expect(await meta('meta[property="og:url"]')).toMatch(/^https?:\/\//);
-  expect(await meta('meta[property="og:image"]')).toMatch(
-    /^https?:\/\/.+\/opengraph-image/
+  expect(await meta('meta[property="og:url"]')).toBe(expectedOrigin);
+  expect(await meta('meta[property="og:image"]')).toContain(
+    `${expectedOrigin}/opengraph-image`
   );
   expect(await meta('meta[property="og:image:width"]')).toBe('1200');
   expect(await meta('meta[property="og:image:height"]')).toBe('630');
   expect(await meta('meta[property="og:image:alt"]')).toBeTruthy();
   expect(await meta('meta[name="twitter:card"]')).toBe('summary_large_image');
-  expect(await meta('meta[name="twitter:image"]')).toMatch(/\/opengraph-image/);
-  // The default build has no real domain, so it must not be indexed.
-  expect(await meta('meta[name="robots"]')).toContain('noindex');
+  expect(await meta('meta[name="twitter:image"]')).toContain(
+    `${expectedOrigin}/opengraph-image`
+  );
+  expect(await meta('meta[name="robots"]')).toBe(
+    expectIndexable ? 'index, follow' : 'noindex, nofollow'
+  );
 
   const jsonLd = JSON.parse(
     (await page.locator('script[type="application/ld+json"]').textContent()) ??
@@ -211,6 +219,7 @@ test('publishes complete SEO, Open Graph, and JSON-LD metadata', async ({
   );
   expect(types).toEqual(['Organization', 'WebSite', 'WebPage']);
   const [organization] = jsonLd['@graph'];
+  expect(organization.url).toBe(`${expectedOrigin}/`);
   expect(organization.sameAs).toContain(
     'https://www.facebook.com/ottawa.oasis.pond/'
   );
@@ -222,12 +231,15 @@ test('serves crawler and social assets', async ({ request }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);
   const robotsText = await robots.text();
-  expect(robotsText).toContain('Disallow: /');
-  expect(robotsText).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
+  expect(robotsText).toContain(expectIndexable ? 'Allow: /' : 'Disallow: /');
+  expect(robotsText).not.toContain(
+    expectIndexable ? 'Disallow: /' : 'Allow: /'
+  );
+  expect(robotsText).toContain(`Sitemap: ${expectedOrigin}/sitemap.xml`);
 
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
-  expect(await sitemap.text()).toMatch(/<loc>https?:\/\/[^<]+\/<\/loc>/);
+  expect(await sitemap.text()).toContain(`<loc>${expectedOrigin}/</loc>`);
 
   const manifest = await request.get('/manifest.webmanifest');
   expect(manifest.ok()).toBe(true);

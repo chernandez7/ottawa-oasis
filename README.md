@@ -48,10 +48,15 @@ and lints staged files, and the pre-push hook runs `npm run check`.
 
 ## SEO and deployment
 
-Set `NEXT_PUBLIC_SITE_URL` to the production origin at build time:
+The production origin is `https://ottawa-oasis.com`. In Netlify, connect
+this repository with `main` as the production branch and add
+`ottawa-oasis.com` as the custom domain. `netlify.toml` sets
+`NEXT_PUBLIC_SITE_URL` for production builds only.
+
+For a production build outside Netlify, set the same origin at build time:
 
 ```sh
-NEXT_PUBLIC_SITE_URL=https://ottawa-oasis.example npm run build
+NEXT_PUBLIC_SITE_URL=https://ottawa-oasis.com npm run build
 ```
 
 It drives `metadataBase`, the canonical URL, Open Graph URLs, JSON-LD IDs,
@@ -59,6 +64,12 @@ It drives `metadataBase`, the canonical URL, Open Graph URLs, JSON-LD IDs,
 ignored. Without it, builds use `https://example.com`, render
 `noindex, nofollow`, and disallow crawling. This keeps local and preview
 builds out of search results.
+
+To verify the production origin and crawl rules locally, run:
+
+```sh
+NEXT_PUBLIC_SITE_URL=https://ottawa-oasis.com npm run test:e2e -- --grep 'SEO|crawler'
+```
 
 The page publishes:
 

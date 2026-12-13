@@ -100,9 +100,10 @@ they agree again.
 - `src/lib/site.ts` is the single source of truth for the site URL, name,
   title, description, locale, and links. Metadata, JSON-LD, robots, sitemap,
   manifest, and the social images read from it.
-- Set `NEXT_PUBLIC_SITE_URL` to the production origin in deployment. Without
-  it the site uses `https://example.com`, renders `noindex`, and `robots.txt`
-  disallows everything. Never remove that safeguard.
+- `netlify.toml` sets `NEXT_PUBLIC_SITE_URL` to the production origin for
+  Netlify production builds only. Without it the site uses
+  `https://example.com`, renders `noindex`, and `robots.txt` disallows
+  everything. Never remove that safeguard.
 - Serialize JSON-LD only with `serializeJsonLd`, which escapes `<`.
 - JSON-LD describes Ottawa Oasis as an `Organization` whose parent is the
   Order. Do not add `address`, `telephone`, `email`, `geo`, or `event` data.

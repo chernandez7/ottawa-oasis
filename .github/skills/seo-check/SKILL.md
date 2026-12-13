@@ -15,8 +15,9 @@ description: 'Verify and update SEO, Open Graph, Twitter cards, JSON-LD, robots,
 
 ## Procedure
 
-1. Make the change in `src/lib/site.ts` first. Metadata, JSON-LD, and the
-   metadata routes must read from it rather than duplicate values.
+1. Make shared metadata changes in `src/lib/site.ts` first. Set the production
+   origin in `netlify.toml` rather than hard-coding it in the app. Metadata,
+   JSON-LD, and the metadata routes must read the resolved URL from `site.ts`.
 2. Check copy limits: title about 60 characters or fewer, description about
    160 or fewer, and both consistent with the visible hero.
 3. For structured data, keep a single `@graph` of `Organization`, `WebSite`,
@@ -30,19 +31,15 @@ description: 'Verify and update SEO, Open Graph, Twitter cards, JSON-LD, robots,
    The Playwright SEO tests assert canonical, Open Graph, Twitter, JSON-LD,
    `noindex`, robots, sitemap, manifest, and both generated images.
 
-5. Verify a production-domain build. Use any test origin:
+5. Verify a production-domain build using the origin in `netlify.toml`:
 
    ```sh
-   NEXT_PUBLIC_SITE_URL=https://ottawa-oasis.example npm run build
-   npx next start -H 127.0.0.1 -p 3101
-   curl -s http://127.0.0.1:3101/robots.txt
-   curl -s http://127.0.0.1:3101/sitemap.xml
-   curl -s http://127.0.0.1:3101/ | grep -oE '<link rel="canonical"[^>]*>|<meta (name|property)="(robots|og:url|og:image|twitter:image)"[^>]*>'
+   NEXT_PUBLIC_SITE_URL=https://ottawa-oasis.com npm run test:e2e -- --grep 'SEO|crawler'
    ```
 
-   Expect `index, follow`, `Allow: /`, and absolute URLs on the test origin.
-   Stop the server by its PID when done, then rebuild without the variable
-   before running Playwright again.
+   The tests expect `index, follow`, `Allow: /`, and absolute URLs on the
+   production origin. Rebuild without the variable before running Playwright
+   against the placeholder build again.
 
 6. Open `/opengraph-image` and `/apple-icon` in a browser and confirm the art
    and text render without clipping.

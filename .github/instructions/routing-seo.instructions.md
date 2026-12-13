@@ -16,9 +16,9 @@ applyTo: 'src/app/layout.tsx,src/app/robots.ts,src/app/sitemap.ts,src/app/manife
 
 - `src/lib/site.ts` owns the URL, name, title, description, locale, colors,
   and external links. Read from it; never duplicate values.
-- `NEXT_PUBLIC_SITE_URL` sets the production origin. Without it the site
-  falls back to `https://example.com`, renders `noindex`, and `robots.txt`
-  disallows crawling. Keep that safeguard.
+- `netlify.toml` supplies `NEXT_PUBLIC_SITE_URL` to production builds only.
+  Without it the site falls back to `https://example.com`, renders `noindex`,
+  and `robots.txt` disallows crawling. Keep that safeguard.
 
 ## Metadata
 
