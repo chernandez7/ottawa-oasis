@@ -1,0 +1,124 @@
+# Ottawa Oasis
+
+A lighthearted, one-page site for Ottawa Oasis, a Grand Haven, Michigan pond
+of the Ancient and Honorable Order of Turtles.
+
+## Local development
+
+Use Node.js 22.22.3 or newer (the version is pinned in `.node-version`).
+
+```sh
+fnm use
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. If that port is occupied, Next.js reports the
+available port it selected.
+
+## Quality checks
+
+Install the headless Chromium browser after `npm ci` on first setup and again
+when the Playwright version changes:
+
+```sh
+npm exec -- playwright install --only-shell chromium
+```
+
+```sh
+npm run lint          # ESLint, with warnings treated as errors
+npm run format        # Apply Prettier formatting
+npm run format:check  # Verify formatting without editing files
+npm run typecheck     # Generate Next.js route types and check TypeScript
+npm run test:e2e      # Build and test the production site in Playwright
+npm run check         # Run lint, format check, type check, build, and E2E tests
+```
+
+Playwright starts its own production server on `127.0.0.1:3100` and tests
+desktop Chromium and a 320px mobile viewport. It checks the public links and
+footer credit, keyboard navigation, horizontal overflow, automated
+accessibility with axe, the page metadata (canonical, Open Graph, Twitter, and
+JSON-LD), and the crawler and social routes (`robots.txt`, `sitemap.xml`,
+`manifest.webmanifest`, `/opengraph-image`, and `/apple-icon`). External link
+destinations are checked without visiting those sites.
+
+In a Git checkout, `npm ci` enables Husky hooks. The pre-commit hook formats
+and lints staged files, and the pre-push hook runs `npm run check`.
+
+## SEO and deployment
+
+Set `NEXT_PUBLIC_SITE_URL` to the production origin at build time:
+
+```sh
+NEXT_PUBLIC_SITE_URL=https://ottawa-oasis.example npm run build
+```
+
+It drives `metadataBase`, the canonical URL, Open Graph URLs, JSON-LD IDs,
+`robots.txt`, and `sitemap.xml`. Only the origin is used, so any path is
+ignored. Without it, builds use `https://example.com`, render
+`noindex, nofollow`, and disallow crawling. This keeps local and preview
+builds out of search results.
+
+The page publishes:
+
+- title, description, keywords, author, and canonical metadata;
+- Open Graph and `summary_large_image` Twitter cards using a generated
+  1200x630 image;
+- a JSON-LD `@graph` with `Organization` (child of the Order, `sameAs` the
+  Facebook page), `WebSite`, and `WebPage` nodes;
+- a sitemap, robots rules, a web app manifest, an SVG favicon, and a generated
+  Apple touch icon.
+
+After deploying, validate the live URL with Google's Rich Results Test, the
+Schema Markup Validator, and the Facebook Sharing Debugger.
+
+## Implementation
+
+Next.js App Router, React, strict TypeScript, and CSS Modules. The page is
+statically rendered with no client-side components, tracking, forms, or contact
+details. Illustrations and icons are original inline SVG; fonts use local
+system stacks, so rendering and builds do not depend on external image or font
+services. The footer credits Christopher Hernandez and links to
+https://skate.dev/, matching the Grand Haven Masons site. The Grand Haven
+Masonic Center is described only as an unofficial home base, not a formal
+affiliation.
+
+## Project structure
+
+```text
+src/
+  app/
+    page.tsx              Page copy and structure
+    page.module.css       Page styles
+    globals.css           Color tokens and base styles
+    layout.tsx            Metadata, viewport, and JSON-LD
+    robots.ts             Crawl rules
+    sitemap.ts            Sitemap
+    manifest.ts           Web app manifest
+    opengraph-image.tsx   Generated social card
+    apple-icon.tsx        Generated touch icon
+    icon.svg              Favicon
+  components/
+    turtle.tsx            Turtle mark
+    icons.tsx             External-link and chevron icons
+  lib/
+    site.ts               Site URL, copy, colors, and links
+    structured-data.ts    JSON-LD graph
+e2e/home.spec.ts          Playwright tests
+docs/style-guide.md       Voice, design, and SEO copy guide
+```
+
+## Contributing
+
+- [AGENTS.md](AGENTS.md) contains the rules for people and coding agents,
+  including the non-negotiables and quality gate.
+- [docs/style-guide.md](docs/style-guide.md) covers voice, vocabulary, tokens,
+  typography, and artwork.
+- `.github/instructions/` contains scoped rules for content, the design
+  system, and SEO.
+- `.github/skills/docs-sync` keeps these docs current after a change.
+- `.github/skills/seo-check` verifies metadata, structured data, and the
+  production domain.
+
+Order background: https://turtleclub.us/
+Pond updates: https://www.facebook.com/ottawa.oasis.pond/

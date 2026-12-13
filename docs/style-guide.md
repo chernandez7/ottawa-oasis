@@ -1,0 +1,119 @@
+# Ottawa Oasis Style Guide
+
+Detailed guidance for the voice, design, and metadata of the Ottawa Oasis
+site. `AGENTS.md` and `.github/instructions/` take precedence over this file.
+
+## Identity
+
+- **Name:** Ottawa Oasis. In the brand mark it is set lowercase
+  (`ottawa oasis`); in sentences, titles, and metadata use title case.
+- **What it is:** a pond (local group) of the Ancient and Honorable Order of
+  Turtles.
+- **Where:** Grand Haven, Michigan, in Ottawa County on the West Michigan
+  lakeshore.
+- **Home base:** the Grand Haven Masonic Center, described only as an
+  _unofficial_ home base.
+- **Public channels:** the pond's Facebook page and the Order's site,
+  `turtleclub.us`. No other contact paths.
+
+## Voice
+
+Warm, dry, and a little silly. The page should read like a friendly wave from
+the dock, not a recruitment brochure.
+
+- Short sentences. Pairs and triplets land well: "Good company. Great shells."
+- One pun per idea. If a line needs two puns to work, cut one.
+- Confident but modest. "A little pond. A lot of personality."
+- Inclusive and clean. Jokes must work for any audience.
+
+### Vocabulary
+
+| Use                              | Instead of                    |
+| -------------------------------- | ----------------------------- |
+| pond                             | chapter, lodge, club branch   |
+| the Order                        | the organization, HQ          |
+| Turtles, fellow Turtles          | members (in playful copy)     |
+| home waters, pond pace, ripples  | location, schedule, updates   |
+| come out of your shell, neck out | join now, sign up             |
+| unofficial home base             | headquarters, meets at, venue |
+
+### Avoid
+
+- Contact details, meeting times, dues, member names, or photos of people.
+- Riddle answers, passwords, the grip, or other member-only knowledge.
+- Innuendo, even when a riddle seems to invite it.
+- Claims of official status, sponsorship, or endorsement.
+- Urgent sales language ("Don't miss out!", "Limited spots").
+- Emoji in copy and Unicode arrows as icons.
+
+## Color Tokens
+
+Defined in `src/app/globals.css` and mirrored in `siteConfig.colors` for
+generated images and the manifest.
+
+| Token      | Value     | Use                                  |
+| ---------- | --------- | ------------------------------------ |
+| `--paper`  | `#faf7ee` | Page background, manifest background |
+| `--ink`    | `#244b3b` | Text, turtle outlines, theme color   |
+| `--muted`  | `#5d6c60` | Supporting text                      |
+| `--line`   | `#dcded0` | Rules and borders                    |
+| `--orange` | `#a64c2d` | Accents, kickers, focus ring         |
+
+Supporting greens in the illustrations are local to the SVGs. Any new text
+color must reach WCAG AA contrast on `--paper`.
+
+## Typography
+
+System fonts only, so the page loads without network font requests.
+
+- **Display:** `Georgia, 'Times New Roman', serif` for the brand mark and
+  headings. Italic emphasis is reserved for the punchline of a headline.
+- **Text:** `Arial, Helvetica, sans-serif` for body copy, buttons, and
+  kickers.
+- Kickers are uppercase with generous letter spacing.
+
+## Illustration and Icons
+
+- All artwork is original inline SVG: the turtle mark in
+  `src/components/turtle.tsx` and the hero scene in `src/app/page.tsx`.
+- Style: rounded strokes in `--ink`, flat fills in soft greens, and small
+  accents in `--orange`. No gradients, photos, or textures.
+- UI icons live in `src/components/icons.tsx`. `ExternalIcon` marks links that
+  leave the site; `ChevronDownIcon` marks in-page jumps. Icons inherit
+  `currentColor`, use rounded strokes on a 16px grid, and are always
+  decorative (`aria-hidden`, `focusable="false"`).
+- Do not reproduce the Order's emblem or any Masonic symbols.
+
+## Page Structure
+
+1. Skip link and header with the brand mark and two navigation links.
+2. Hero: kicker, `h1`, intro, two calls to action, and the turtle scene.
+3. Values ribbon.
+4. "The pond": who we are and the unofficial home base.
+5. "The Turtle way": three numbered cards.
+6. Turtle wisdom call to action linking to the Order.
+7. Facebook call to action.
+8. Footer with the brand, the Order link, and the author credit.
+
+There is one `h1`. Section headings are `h2`, and card headings are `h3`.
+
+## Accessibility
+
+- `main` has `id="main-content"` and `tabIndex={-1}` so the skip link moves
+  focus.
+- Visible link text must be contained in its accessible name; avoid
+  `aria-label` on links with visible text.
+- Focus is shown with a 3px `--orange` outline.
+- Motion is limited to small hover nudges and is disabled under
+  `prefers-reduced-motion`.
+- The layout must not scroll horizontally at 320px.
+
+## SEO and Social Copy
+
+- **Title:** `Ottawa Oasis | Turtle Club Pond in Grand Haven, Michigan`.
+- **Description:** one or two sentences that mention Grand Haven, the Order,
+  and the lighthearted tone, under about 160 characters.
+- **Social card:** generated by `src/app/opengraph-image.tsx` with the
+  location kicker, name, tagline, and turtle mark on `--paper`.
+- Metadata copy lives in `siteConfig` in `src/lib/site.ts`; keep it consistent
+  with the visible hero copy.
