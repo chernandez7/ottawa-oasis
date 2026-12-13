@@ -175,6 +175,34 @@ test('passes automated accessibility checks', async ({ page }) => {
   ).toEqual([]);
 });
 
+test('loads Cloudflare Web Analytics only in analytics-enabled builds', async ({
+  page,
+}) => {
+  const scriptUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
+  await page.route(scriptUrl, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: '',
+    })
+  );
+  await page.goto('/');
+
+  const beacon = page.locator(
+    `script[src="${scriptUrl}"], script[data-cf-beacon]`
+  );
+  const siteToken = process.env.CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN;
+  await expect(beacon).toHaveCount(siteToken ? 1 : 0);
+  if (siteToken) {
+    await expect(beacon).toHaveAttribute('type', 'module');
+    await expect(beacon).toHaveAttribute('src', scriptUrl);
+    await expect(beacon).toHaveAttribute(
+      'data-cf-beacon',
+      JSON.stringify({ token: siteToken })
+    );
+  }
+});
+
 test('publishes complete SEO, Open Graph, and JSON-LD metadata', async ({
   page,
 }) => {

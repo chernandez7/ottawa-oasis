@@ -62,6 +62,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
+  const analyticsSiteToken = process.env.CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN;
+
   return (
     <html lang="en" dir="ltr">
       <body>
@@ -72,6 +74,14 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           }}
         />
         {children}
+        {analyticsSiteToken && (
+          <script
+            type="module"
+            defer
+            src={siteConfig.cloudflareAnalyticsScript}
+            data-cf-beacon={JSON.stringify({ token: analyticsSiteToken })}
+          />
+        )}
       </body>
     </html>
   );

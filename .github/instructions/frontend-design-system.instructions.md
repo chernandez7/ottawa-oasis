@@ -26,7 +26,8 @@ applyTo: 'src/app/**/*.tsx,src/app/**/*.css,src/app/icon.svg,src/components/**/*
 ## Components and Behavior
 
 - Server Components only. Ask before adding `'use client'`.
-- No runtime third parties: analytics, embeds, remote images, or fonts.
+- Cloudflare Web Analytics in production is the only runtime third party.
+  Do not add other analytics, embeds, remote images, or fonts.
 - Keep one `h1`, then `h2` sections and `h3` cards.
 - Keep the skip link working (`main#main-content` with `tabIndex={-1}`).
 - Do not put `aria-label` on links with visible text unless it contains that

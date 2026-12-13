@@ -43,8 +43,9 @@ they agree again.
 - **One page.** Do not add routes for content. The only additional routes are
   the generated metadata routes (`robots`, `sitemap`, `manifest`,
   `opengraph-image`, `apple-icon`, `icon.svg`).
-- **No third parties at runtime.** No analytics, trackers, embeds, web fonts,
-  remote images, or client-side data fetching.
+- **Limit third parties at runtime.** Cloudflare Web Analytics is the sole
+  exception, enabled only for production in `netlify.toml`. No other analytics,
+  trackers, embeds, web fonts, remote images, or client-side data fetching.
 
 ## Project Map
 
@@ -53,7 +54,7 @@ they agree again.
 | `src/app/page.tsx`            | All page copy and structure                               |
 | `src/app/page.module.css`     | Page layout, components, and motion                       |
 | `src/app/globals.css`         | Color tokens, base element styles, focus ring             |
-| `src/app/layout.tsx`          | Metadata, viewport, skip link host, JSON-LD script        |
+| `src/app/layout.tsx`          | Metadata, viewport, JSON-LD, and analytics beacon         |
 | `src/lib/site.ts`             | Site URL, name, copy used in metadata, colors, links      |
 | `src/lib/structured-data.ts`  | JSON-LD graph and safe serialization                      |
 | `src/app/robots.ts`           | Crawl rules (blocked until a real domain is set)          |

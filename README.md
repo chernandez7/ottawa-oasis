@@ -41,7 +41,9 @@ navigation, reduced-motion behavior, horizontal overflow, automated accessibilit
 metadata (canonical, Open Graph, Twitter, and
 JSON-LD), and the crawler and social routes (`robots.txt`, `sitemap.xml`,
 `manifest.webmanifest`, `/opengraph-image`, and `/apple-icon`). External link
-destinations are checked without visiting those sites.
+destinations are checked without visiting those sites. The Cloudflare Web
+Analytics test verifies when the beacon is included without contacting
+Cloudflare.
 
 In a Git checkout, `npm ci` enables Husky hooks. The pre-commit hook formats
 and lints staged files, and the pre-push hook runs `npm run check`.
@@ -84,11 +86,18 @@ The page publishes:
 After deploying, validate the live URL with Google's Rich Results Test, the
 Schema Markup Validator, and the Facebook Sharing Debugger.
 
+Cloudflare Web Analytics is loaded only when
+`CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN` is set at build time. `netlify.toml` supplies
+this public beacon identifier to production builds only, so local and preview
+builds leave out the script. Use manual snippet installation in Cloudflare to
+avoid loading the beacon twice.
+
 ## Implementation
 
 Next.js App Router, React, strict TypeScript, and CSS Modules. The page is
-statically rendered with no client-side components, tracking, forms, or contact
-details. Illustrations and icons are original inline SVG; fonts use local
+statically rendered with no client-side components, forms, or contact details.
+Cloudflare Web Analytics in production is the only third-party script.
+Illustrations and icons are original inline SVG; fonts use local
 system stacks, so rendering and builds do not depend on external image or font
 services. The footer credit reads "© [current year] Christopher Hernandez from Grand
 Haven #139 · Facebook" and links to https://skate.dev/,
@@ -106,7 +115,7 @@ src/
     page.tsx              Page copy and structure
     page.module.css       Page styles
     globals.css           Color tokens and base styles
-    layout.tsx            Metadata, viewport, and JSON-LD
+    layout.tsx            Metadata, viewport, JSON-LD, and analytics beacon
     robots.ts             Crawl rules
     sitemap.ts            Sitemap
     manifest.ts           Web app manifest

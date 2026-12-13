@@ -23,6 +23,8 @@ export const siteConfig = {
   region: 'MI',
   ogImageAlt:
     'Ottawa Oasis: a line-art turtle in a seal beside the words "Good friends. Good fellowship."',
+  cloudflareAnalyticsScript:
+    'https://static.cloudflareinsights.com/beacon.min.js',
   colors: {
     paper: '#faf7ee',
     ink: '#244b3b',
