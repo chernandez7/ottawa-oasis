@@ -46,6 +46,8 @@ they agree again.
 - **Limit third parties at runtime.** Cloudflare Web Analytics is the sole
   exception, enabled only for production in `netlify.toml`. No other analytics,
   trackers, embeds, web fonts, remote images, or client-side data fetching.
+  Keep the production script policy in `next.config.ts` scoped to Next.js
+  scripts and the Cloudflare beacon so host-injected branding stays blocked.
 
 ## Project Map
 

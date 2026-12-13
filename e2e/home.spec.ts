@@ -1,10 +1,21 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const expectedOrigin = new URL(
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://example.com'
 ).origin;
 const expectIndexable = expectedOrigin !== 'https://example.com';
+const beaconUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
+
+function stubCloudflareBeacon(page: Page) {
+  return page.route(beaconUrl, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: '',
+    })
+  );
+}
 
 test('introduces the pond and links to public resources without listing contact details', async ({
   page,
@@ -183,29 +194,69 @@ test('passes automated accessibility checks', async ({ page }) => {
 test('loads Cloudflare Web Analytics only in analytics-enabled builds', async ({
   page,
 }) => {
-  const scriptUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
-  await page.route(scriptUrl, (route) =>
-    route.fulfill({
-      contentType: 'text/javascript',
-      headers: { 'Access-Control-Allow-Origin': '*' },
-      body: '',
-    })
-  );
+  await stubCloudflareBeacon(page);
   await page.goto('/');
 
   const beacon = page.locator(
-    `script[src="${scriptUrl}"], script[data-cf-beacon]`
+    `script[src="${beaconUrl}"], script[data-cf-beacon]`
   );
   const siteToken = process.env.CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN;
   await expect(beacon).toHaveCount(siteToken ? 1 : 0);
   if (siteToken) {
     await expect(beacon).toHaveAttribute('type', 'module');
-    await expect(beacon).toHaveAttribute('src', scriptUrl);
+    await expect(beacon).toHaveAttribute('src', beaconUrl);
     await expect(beacon).toHaveAttribute(
       'data-cf-beacon',
       JSON.stringify({ token: siteToken })
     );
   }
+});
+
+test('blocks the Netlify badge script without blocking site scripts on the production domain', async ({
+  page,
+  request,
+}) => {
+  const preview = await request.get('/');
+  expect(preview.headers()['content-security-policy']).toBeUndefined();
+  if (!expectIndexable) return;
+
+  const homepage = await request.get('/', {
+    headers: { host: new URL(expectedOrigin).hostname },
+  });
+  const badgePath = '/.netlify/scripts/hud?variant=public';
+  await page.route(`${expectedOrigin}/**`, async (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname === '/') {
+      await route.fulfill({
+        response: homepage,
+        body: `${await homepage.text()}<script src="${badgePath}"></script>`,
+      });
+    } else {
+      await route.fulfill({ response: await request.get(pathname) });
+    }
+  });
+
+  await stubCloudflareBeacon(page);
+
+  await Promise.all([
+    page.waitForEvent(
+      'console',
+      (message) =>
+        message.type() === 'error' &&
+        message.text().includes(badgePath) &&
+        message.text().includes('Content Security Policy')
+    ),
+    page.waitForResponse(
+      (response) =>
+        response.url().startsWith(`${expectedOrigin}/_next/static/`) &&
+        response.request().resourceType() === 'script' &&
+        response.ok()
+    ),
+    process.env.CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN
+      ? page.waitForResponse(beaconUrl)
+      : undefined,
+    page.goto(`${expectedOrigin}/`),
+  ]);
 });
 
 test('publishes complete SEO, Open Graph, and JSON-LD metadata', async ({

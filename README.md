@@ -43,7 +43,8 @@ JSON-LD), and the crawler and social routes (`robots.txt`, `sitemap.xml`,
 `manifest.webmanifest`, `/opengraph-image`, and `/apple-icon`). External link
 destinations are checked without visiting those sites. The Cloudflare Web
 Analytics test verifies when the beacon is included without contacting
-Cloudflare.
+Cloudflare. A production-domain test also checks that the injected Netlify
+badge script is blocked without blocking the site's scripts.
 
 In a Git checkout, `npm ci` enables Husky hooks. The pre-commit hook formats
 and lints staged files, and the pre-push hook runs `npm run check`.
@@ -85,6 +86,10 @@ The page publishes:
 
 After deploying, validate the live URL with Google's Rich Results Test, the
 Schema Markup Validator, and the Facebook Sharing Debugger.
+
+On the production domain, Next.js sends a Content Security Policy that allows
+its inline bootstrap and static scripts, plus Cloudflare Web Analytics. This
+blocks the "Powered by Netlify" badge script injected by the hosting platform.
 
 Cloudflare Web Analytics is loaded only when
 `CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN` is set at build time. `netlify.toml` supplies
