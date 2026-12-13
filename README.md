@@ -147,4 +147,5 @@ docs/style-guide.md       Voice, design, and SEO copy guide
   production domain.
 
 Order background: https://turtleclub.us/
+Official pond listing (Turtle Club sign-in required): https://turtleclub.us/ponds/entry/22841
 Pond updates: https://www.facebook.com/ottawa.oasis.pond/

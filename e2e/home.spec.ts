@@ -24,6 +24,11 @@ test('introduces the pond and links to public resources without listing contact 
   await expect(
     main.getByRole('link', { name: 'Grand Haven Masonic Center' })
   ).toHaveAttribute('href', 'https://ghmasons.com/');
+  const pond = main.getByRole('region', { name: /Fellowship first/ });
+  await expect(
+    pond.getByRole('link', { name: 'Official pond listing' })
+  ).toHaveAttribute('href', 'https://turtleclub.us/ponds/entry/22841');
+  await expect(pond.getByText('(Turtle Club sign-in required).')).toBeVisible();
   await expect(
     main.getByRole('link', { name: 'About the Order', exact: true })
   ).toHaveAttribute('href', 'https://turtleclub.us/');

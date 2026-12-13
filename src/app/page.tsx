@@ -118,6 +118,12 @@ export default function Home() {
               </a>
               . No actual pond required.
             </p>
+            <p>
+              <a className={styles.inlineLink} href={links.pondListing}>
+                Official pond listing <ExternalIcon className={styles.icon} />
+              </a>{' '}
+              (Turtle Club sign-in required).
+            </p>
           </div>
         </section>
 

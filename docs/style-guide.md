@@ -16,8 +16,9 @@ site. `AGENTS.md` and `.github/instructions/` take precedence over this file.
   the look and voice lean steady and lodge-like, without being formal or
   claiming any Masonic connection.
 - **Public channels:** the pond's Facebook page and the Order's site,
-  `turtleclub.us`. The inaugural meeting photo links to the original Grand
-  Haven #139 Facebook recap, and the fundraising caption links to
+  `turtleclub.us`, which hosts the official pond listing (sign-in required).
+  The inaugural meeting photo links to the original Grand Haven #139
+  Facebook recap, and the fundraising caption links to
   `https://www.westmichiganwildlife.org/`. No other contact paths.
 
 ## Voice
@@ -126,7 +127,8 @@ System fonts only, so the page loads without network font requests.
 2. Hero: large inaugural meeting photo with a recap link, kicker, `h1`,
    intro, and two calls to action. On mobile the photo appears first.
 3. Values ribbon with diamond separators.
-4. "Who we are": the pond and the unofficial home base.
+4. "Who we are": the pond, the unofficial home base, and the official pond
+   listing with a note that Turtle Club sign-in is required.
 5. "The Turtle way": three cards (tradition, standard, company).
 6. "The Turtle philosophy": the founder's quote, then "So, are you a
    Turtle?" with a link to the Order.
