@@ -216,13 +216,13 @@ test('blocks the Netlify badge script without blocking site scripts on the produ
   page,
   request,
 }) => {
-  const preview = await request.get('/');
-  expect(preview.headers()['content-security-policy']).toBeUndefined();
-  if (!expectIndexable) return;
-
-  const homepage = await request.get('/', {
-    headers: { host: new URL(expectedOrigin).hostname },
-  });
+  const homepage = await request.get('/');
+  const policy = homepage.headers()['content-security-policy'];
+  if (!expectIndexable) {
+    expect(policy).toBeUndefined();
+    return;
+  }
+  expect(policy).toContain(`${expectedOrigin}/_next/static/`);
   const badgePath = '/.netlify/scripts/hud?variant=public';
   await page.route(`${expectedOrigin}/**`, async (route) => {
     const { pathname } = new URL(route.request().url());

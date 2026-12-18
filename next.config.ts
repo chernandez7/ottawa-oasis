@@ -1,31 +1,11 @@
 import type { NextConfig } from 'next';
-import { isIndexable, siteConfig, siteUrl } from './src/lib/site';
 
+// Static export: Netlify serves out/ as plain files and runs no functions.
+// Response headers (the production script policy) are generated into
+// out/_headers by src/app/%5Fheaders/route.ts.
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  headers() {
-    if (!isIndexable) return [];
-
-    return [
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: new URL(siteUrl).hostname.replaceAll('.', '\\.'),
-          },
-        ],
-        headers: [
-          {
-            key: 'Content-Security-Policy',
-            // Keep Next.js inline bootstrapping and block host-injected scripts outside its asset path.
-            value: `script-src 'unsafe-inline' ${siteUrl}/_next/static/ ${siteConfig.cloudflareAnalyticsScript}`,
-          },
-        ],
-      },
-    ];
-  },
+  output: 'export',
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

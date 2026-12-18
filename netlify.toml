@@ -1,3 +1,13 @@
+# Static export: Netlify serves out/ as plain files and runs no functions.
+# Response headers come from out/_headers (src/app/%5Fheaders/route.ts).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  # Keep Netlify from auto-installing the Next.js runtime (which adds functions).
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
 [context.production.environment]
   NEXT_PUBLIC_SITE_URL = "https://ottawa-oasis.com"
   CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN = "72858a65f7d2466fbb31474dc954113b"

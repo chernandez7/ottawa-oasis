@@ -87,9 +87,17 @@ The page publishes:
 After deploying, validate the live URL with Google's Rich Results Test, the
 Schema Markup Validator, and the Facebook Sharing Debugger.
 
-On the production domain, Next.js sends a Content Security Policy that allows
-its inline bootstrap and static scripts, plus Cloudflare Web Analytics. This
-blocks the "Powered by Netlify" badge script injected by the hosting platform.
+Production builds write a Netlify `_headers` file (from
+`src/app/%5Fheaders/route.ts`) with a Content Security Policy that allows the
+inline bootstrap and the production origin's static scripts, plus Cloudflare
+Web Analytics. This blocks the "Powered by Netlify" badge script injected by
+the hosting platform. Because the policy names the production origin, the
+site's scripts only run on `ottawa-oasis.com`; deploy permalinks still show
+the static page.
+
+The site is a static export (`output: 'export'`). Netlify publishes `out/`
+and runs no functions. `npm run start` serves `out/` locally with the same
+headers through `scripts/serve-out.mjs`.
 
 Cloudflare Web Analytics is loaded only when
 `CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN` is set at build time. `netlify.toml` supplies

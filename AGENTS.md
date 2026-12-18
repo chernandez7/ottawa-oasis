@@ -46,8 +46,9 @@ they agree again.
 - **Limit third parties at runtime.** Cloudflare Web Analytics is the sole
   exception, enabled only for production in `netlify.toml`. No other analytics,
   trackers, embeds, web fonts, remote images, or client-side data fetching.
-  Keep the production script policy in `next.config.ts` scoped to Next.js
-  scripts and the Cloudflare beacon so host-injected branding stays blocked.
+  Keep the production script policy in `src/app/%5Fheaders/route.ts` (built
+  into Netlify's `out/_headers`) scoped to Next.js scripts and the Cloudflare
+  beacon so host-injected branding stays blocked.
 
 ## Project Map
 
@@ -74,7 +75,10 @@ they agree again.
 
 - Use Node.js from `.node-version` (`fnm use`). Next.js 16 does not run on
   older Node releases.
-- This is Next.js 16 with the App Router, `cacheComponents`, and Turbopack.
+- This is Next.js 16 with the App Router and Turbopack, built as a static
+  export (`output: 'export'` to `out/`) so Netlify runs no functions. Do not
+  add features that need a server (route handlers that read the request,
+  `next.config` headers or redirects, image optimization, ISR).
   Read the bundled guide in `node_modules/next/dist/docs/` before using an API
   you have not verified in this version.
 - Server Components only. Do not add `'use client'` unless a feature cannot
